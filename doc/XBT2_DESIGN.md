@@ -1,22 +1,30 @@
 # XBT2 Design Specification
 
-**Status:** Draft — parameters are intentionally not finalized.
+**Status:** Draft — chain parameters are intentionally not finalized.
 
 ## 1. Scope
 
-XBT2 is intended to be an independent Bitcoin-derived blockchain based on a pinned Bitcoin Knots source release. A repository name or configuration change alone does not create an independent chain. Independence requires consensus parameters, genesis, network identifiers, wallet encodings, and operational isolation to be implemented and tested together.
+XBT2 is intended to be an independent Bitcoin-derived blockchain based on the pinned Bitcoin Knots source release. A repository name or configuration change alone does not create an independent chain. Independence requires consensus parameters, genesis, network identifiers, wallet encodings, and operational isolation to be implemented and tested together.
 
 ## 2. Upstream provenance
 
+The selected baseline is documented in [UPSTREAM.md](UPSTREAM.md):
+
+- Official repository: https://github.com/bitcoinknots/bitcoin
+- Release tag: `v29.5.1.knots20260508`
+- Commit: `b4c8f9f4aa5715c98d0d550fc1395c2cc7a416f1`
+
+The upstream Git tag object was checked and GitHub reports its signature as valid. This verifies the tag object, not the authenticity of any locally imported source archive or future build. Re-verify the tag and source before import.
+
 Before modifying consensus code:
 
-- Import an official Bitcoin Knots source release.
+- Import the pinned official source release.
 - Record the upstream release tag, source commit, and retrieval date.
 - Preserve upstream copyright and license notices.
 - Keep XBT2-specific changes in reviewable commits.
 - Identify every modified consensus-critical source file.
 
-No upstream version is pinned in this draft. Do not infer one from the repository name.
+The upstream source tree is not yet present in this repository.
 
 ## 3. Network separation
 
